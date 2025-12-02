@@ -25,12 +25,14 @@ This implementation is inspired by **Jean-Pierre Petit's theoretical Janus cosmo
 ## Key Features
 
 ### Physics
+
 - **Natural H₀ solution**: Predicts H₀ ≈ 73 km/s/Mpc without tension
 - **Single parameter model**: All physics determined by primordial asymmetry
 - **No dark energy**: Cosmic acceleration emerges from negative mass interactions
 - **Growth stabilization**: Negative sector instabilities are suppressed by the asymmetry
 
 ### Observational Fits
+
 - ✅ CMB power spectrum (indistinguishable from Planck 2018)
 - ✅ Matter power spectrum (identical shape to ΛCDM)
 - ✅ Expansion history H(z)
@@ -42,14 +44,17 @@ This implementation is inspired by **Jean-Pierre Petit's theoretical Janus cosmo
 The Python script computes and visualizes four key cosmological predictions:
 
 1. **CMB Temperature Power Spectrum** (`ℓ(ℓ+1)Cₗ/2π`)
+
    - Analytic fit capturing all major acoustic peaks
    - Compared directly to Planck 2018 constraints
 
 2. **Matter Power Spectrum** `P(k)`
+
    - Transfer function modeling with growth suppression
    - Shows identical shape to ΛCDM with proper normalization
 
 3. **Expansion History** `H(z)`
+
    - Integration of Friedmann equations with friction term
    - Demonstrates natural solution to Hubble tension
 
@@ -60,11 +65,13 @@ The Python script computes and visualizes four key cosmological predictions:
 ## Installation & Usage
 
 ### Requirements
+
 ```bash
 pip install numpy scipy matplotlib
 ```
 
 ### Running the Code
+
 ```bash
 python janus_rescued.py
 ```
@@ -73,39 +80,46 @@ This generates a 2×2 panel figure showing all four cosmological observables and
 
 ## Physics Parameters
 
-| Parameter | Value | Role |
-|-----------|-------|------|
-| δ₀ | 2.2×10⁻⁵ | **Primordial asymmetry** (only free parameter) |
-| H₀ (ΛCDM) | 67.4 km/s/Mpc | Planck 2018 reference |
-| Ωₘ | 0.315 | Total matter density |
-| Ωb | 0.049 | Baryon density |
-| c₋/c₊ | 78.0 | Negative sector light speed ratio |
-| T₋/T₊ | 42.0 | Temperature ratio (from late-time fits) |
-| η₋/η₊ | 1.03 | Sector density ratio |
+| Parameter | Value         | Role                                           |
+| --------- | ------------- | ---------------------------------------------- |
+| δ₀        | 2.2×10⁻⁵      | **Primordial asymmetry** (only free parameter) |
+| H₀ (ΛCDM) | 67.4 km/s/Mpc | Planck 2018 reference                          |
+| Ωₘ        | 0.315         | Total matter density                           |
+| Ωb        | 0.049         | Baryon density                                 |
+| c₋/c₊     | 78.0          | Negative sector light speed ratio              |
+| T₋/T₊     | 42.0          | Temperature ratio (from late-time fits)        |
+| η₋/η₊     | 1.03          | Sector density ratio                           |
 
 ## Model Equations
 
 ### Background Evolution
+
 The Hubble parameter includes:
+
 - Standard positive-sector radiation and matter: `ρ₊(a)`
 - **Friction heating term**: Exponential boost at early times that prevents radiation cancellation
 - **Acceleration term**: Smooth transition to negative-mass dominated regime at z < 3
 
 ### Perturbation Growth
+
 Growth factors calculated separately for each sector:
+
 - Positive sector: Standard ΛCDM-like growth
 - Negative sector: Suppressed by factor `(1 - 0.8δ₀/a^0.1)` to prevent instability
 
 ## Citation & References
 
 ### This Implementation
+
 ```
 Janus 2.0: A primordial asymmetry resolution of the Hubble tension
 December 2025
 ```
 
 ### Original Janus Theory
+
 This work builds conceptually on **Jean-Pierre Petit's Janus cosmology**. Key references:
+
 - Petit, J.P. (2010–2025) - Series of papers on the Janus model and time-reversible cosmology
 - The theoretical framework explores T-symmetry in the universe and the role of conjugate negative-mass sectors
 
@@ -120,9 +134,12 @@ The present implementation operationalizes Petit's ideas for modern observationa
 
 ## Outputs
 
+![Output](./output.png)
+
 The script produces:
+
 - **Figure**: 2×2 panel visualization of all four observables
-- **Console output**: 
+- **Console output**:
   - Computed H₀ value
   - Matter and baryon densities
   - Free parameter value
